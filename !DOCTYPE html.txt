@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Butik Ainatul</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background: #f48fb1; color: white; padding: 20px; text-align: center; }
+    nav { background: #ec407a; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; }
+    .products { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px; padding: 20px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 15px; text-align: center; }
+    .card img { width: 100%; height: auto; border-radius: 8px; }
+    .btn { display: inline-block; margin-top: 10px; padding: 10px 15px; background: #ec407a; color: white; border-radius: 5px; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: #ad1457; }
+    .input-box { margin: 5px 0; }
+    select, input { padding: 5px; margin: 3px 0; }
+    #cart { position: fixed; top: 20px; right: 20px; background: white; border: 2px solid #ec407a; padding: 15px; border-radius: 10px; width: 280px; max-height: 80vh; overflow-y: auto; }
+    #cart h3 { margin-top: 0; }
+    #cart ul { list-style: none; padding: 0; }
+    #cart li { margin: 5px 0; font-size: 14px; }
+    footer { background: #f48fb1; color: white; text-align: center; padding: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Butik Ainatul</h1>
+    <p>Stail Moden • Selesa • Murah</p>
+  </header>
+
+  <nav>
+    <a href="#">Utama</a>
+    <a href="#">Produk</a>
+    <a href="#">Hubungi</a>
+  </nav>
+
+  <!-- Produk -->
+  <section class="products">
+    <div class="card">
+      <img src="https://via.placeholder.com/250x300" alt="Baju Kurung">
+      <h3>Baju Kurung Moden</h3>
+      <p>Harga: RM120</p>
+      <div class="input-box">
+        <label>Saiz:</label>
+        <select id="size1">
+          <option>S</option><option>M</option><option>L</option><option>XL</option>
+        </select>
+      </div>
+      <div class="input-box">
+        <label>Kuantiti:</label>
+        <input type="number" id="qty1" min="1" value="1">
+      </div>
+      <button class="btn" onclick="addToCart('Baju Kurung Moden', 120, document.getElementById('size1').value, document.getElementById('qty1').value)">Tambah ke Troli</button>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/250x300" alt="Blouse">
+      <h3>Blouse Muslimah</h3>
+      <p>Harga: RM65</p>
+      <div class="input-box">
+        <label>Saiz:</label>
+        <select id="size2">
+          <option>S</option><option>M</option><option>L</option><option>XL</option>
+        </select>
+      </div>
+      <div class="input-box">
+        <label>Kuantiti:</label>
+        <input type="number" id="qty2" min="1" value="1">
+      </div>
+      <button class="btn" onclick="addToCart('Blouse Muslimah', 65, document.getElementById('size2').value, document.getElementById('qty2').value)">Tambah ke Troli</button>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/250x300" alt="Jubah">
+      <h3>Jubah Elegant</h3>
+      <p>Harga: RM150</p>
+      <div class="input-box">
+        <label>Saiz:</label>
+        <select id="size3">
+          <option>S</option><option>M</option><option>L</option><option>XL</option>
+        </select>
+      </div>
+      <div class="input-box">
+        <label>Kuantiti:</label>
+        <input type="number" id="qty3" min="1" value="1">
+      </div>
+      <button class="btn" onclick="addToCart('Jubah Elegant', 150, document.getElementById('size3').value, document.getElementById('qty3').value)">Tambah ke Troli</button>
+    </div>
+  </section>
+
+  <!-- Troli -->
+  <div id="cart">
+    <h3>Troli Saya</h3>
+    <ul id="cartItems"></ul>
+    <p><strong>Jumlah: RM<span id="total">0</span></strong></p>
+    <button class="btn" onclick="checkout()">Checkout</button>
+  </div>
+
+  <footer>
+    <p>© 2025 Butik Ainatul | WhatsApp: 012-3456789</p>
+  </footer>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(product, price, size, qty) {
+      qty = parseInt(qty);
+      let subtotal = price * qty;
+      cart.push({product, price, size, qty, subtotal});
+      total += subtotal;
+      updateCart();
+    }
+
+    function updateCart() {
+      let cartList = document.getElementById("cartItems");
+      cartList.innerHTML = "";
+      cart.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = `${item.product} [Saiz: ${item.size}] x${item.qty} - RM${item.subtotal}`;
+        cartList.appendChild(li);
+      });
+      document.getElementById("total").textContent = total;
+    }
+
+    function checkout() {
+      if(cart.length === 0){
+        alert("Troli kosong!");
+        return;
+      }
+      let message = "Hai, saya nak beli:\n";
+      cart.forEach(item => {
+        message += `- ${item.product} (Saiz ${item.size}) x${item.qty} = RM${item.subtotal}\n`;
+      });
+      message += `Jumlah: RM${total}`;
+      let phone = "60123456789"; // Tukar ke nombor WhatsApp anda
+      let url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
